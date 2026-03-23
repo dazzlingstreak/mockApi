@@ -1,0 +1,91 @@
+package com.dw.mock_api.service;
+
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+import org.springframework.stereotype.Service;
+
+import com.dw.mock_api.dto.HierarchicalMockChild;
+import com.dw.mock_api.dto.HierarchicalMockItem;
+import com.dw.mock_api.dto.PageResult;
+
+import net.datafaker.Faker;
+
+/**
+ * 使用 DataFaker 生成分页、带嵌套子节点的模拟数据。
+ *
+ * @author huangdawei
+ */
+@Service
+public class HierarchicalMockDataService {
+
+	/**
+	 * 按页生成顶层 {@link HierarchicalMockItem}；{@code total} 为虚拟总条数，仅顶层计数。
+	 *
+	 * @author huangdawei
+	 */
+	public PageResult<HierarchicalMockItem> page(
+			int page,
+			int size,
+			Long seed,
+			int minChildren,
+			int maxChildren,
+			long total) {
+		if (page < 1) {
+			page = 1;
+		}
+		if (size < 1) {
+			size = 10;
+		}
+		if (total < 0) {
+			total = 0;
+		}
+		int lo = Math.min(minChildren, maxChildren);
+		int hi = Math.max(minChildren, maxChildren);
+
+		Random random = seed != null ? new Random(seed) : new Random();
+		Faker faker = new Faker(Locale.CHINA, random);
+
+		long offset = (long) (page - 1) * size;
+		if (offset >= total) {
+			return PageResult.empty(total, page, size);
+		}
+		int count = (int) Math.min(size, total - offset);
+
+		List<HierarchicalMockItem> records = new ArrayList<>(count);
+		for (int i = 0; i < count; i++) {
+			long globalIndex = offset + i;
+			records.add(buildItem(faker, random, globalIndex, lo, hi));
+		}
+		return PageResult.of(total, page, size, records);
+	}
+
+	/**
+	 * 构建单条顶层记录及其子节点列表。
+	 *
+	 * @author huangdawei
+	 */
+	private HierarchicalMockItem buildItem(Faker faker, Random random, long globalIndex, int minChildren, int maxChildren) {
+		long parentId = 10_000L + globalIndex;
+		int childCount = minChildren + (maxChildren > minChildren ? random.nextInt(maxChildren - minChildren + 1) : 0);
+		List<HierarchicalMockChild> children = new ArrayList<>(childCount);
+		for (int c = 0; c < childCount; c++) {
+			children.add(
+					new HierarchicalMockChild(
+							parentId * 1000L + c + 1,
+							faker.commerce().productName(),
+							faker.code().asin(),
+							faker.number().numberBetween(1, 999)));
+		}
+		return new HierarchicalMockItem(
+				parentId,
+				faker.company().name(),
+				faker.code().isbn13(true),
+				faker.internet().emailAddress(),
+				Instant.now().minus(faker.number().numberBetween(0, 365), ChronoUnit.DAYS),
+				children);
+	}
+}
