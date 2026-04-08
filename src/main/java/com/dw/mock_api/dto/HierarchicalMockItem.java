@@ -2,6 +2,7 @@ package com.dw.mock_api.dto;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 模拟顶层聚合对象，子节点通过 {@link #children} 体现层级。
@@ -10,81 +11,86 @@ import java.util.List;
  */
 public class HierarchicalMockItem {
 
-	private Long id;
+    private Long id;
 
-	private String name;
+    private String name;
 
-	private String code;
+    private String code;
 
-	private String ownerEmail;
+    private String ownerEmail;
 
-	private Instant createdAt;
+    private Instant createdAt;
 
-	private List<HierarchicalMockChild> children;
+    private List<HierarchicalMockChild> children;
 
-	public HierarchicalMockItem() {
-	}
+    public HierarchicalMockItem() {
+    }
 
-	public HierarchicalMockItem(
-			Long id,
-			String name,
-			String code,
-			String ownerEmail,
-			Instant createdAt,
-			List<HierarchicalMockChild> children) {
-		this.id = id;
-		this.name = name;
-		this.code = code;
-		this.ownerEmail = ownerEmail;
-		this.createdAt = createdAt;
-		this.children = children;
-	}
+    public HierarchicalMockItem(
+            Long id,
+            String name,
+            String code,
+            String ownerEmail,
+            Instant createdAt,
+            List<HierarchicalMockChild> children) {
+        this.id = id;
+        this.name = name;
+        this.code = code;
+        this.ownerEmail = ownerEmail;
+        this.createdAt = createdAt;
+        this.children = children;
 
-	public Long getId() {
-		return id;
-	}
+        //植入异常
+//        if (Objects.equals(id, 10012L) || Objects.equals(id, 10013L)) {
+//            this.code = "商品" + this.code;
+//        }
+    }
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public String getName() {
-		return name;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public String getCode() {
-		return code;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	public void setCode(String code) {
-		this.code = code;
-	}
+    public String getCode() {
+        return code;
+    }
 
-	public String getOwnerEmail() {
-		return ownerEmail;
-	}
+    public void setCode(String code) {
+        this.code = code;
+    }
 
-	public void setOwnerEmail(String ownerEmail) {
-		this.ownerEmail = ownerEmail;
-	}
+    public String getOwnerEmail() {
+        return ownerEmail;
+    }
 
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
+    public void setOwnerEmail(String ownerEmail) {
+        this.ownerEmail = ownerEmail;
+    }
 
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 
-	public List<HierarchicalMockChild> getChildren() {
-		return children;
-	}
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
 
-	public void setChildren(List<HierarchicalMockChild> children) {
-		this.children = children;
-	}
+    public List<HierarchicalMockChild> getChildren() {
+        return children;
+    }
+
+    public void setChildren(List<HierarchicalMockChild> children) {
+        this.children = children;
+    }
 }

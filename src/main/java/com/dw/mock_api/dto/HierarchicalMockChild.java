@@ -1,5 +1,7 @@
 package com.dw.mock_api.dto;
 
+import java.util.List;
+
 /**
  * 模拟子节点（嵌套在顶层记录之下）。
  *
@@ -15,14 +17,21 @@ public class HierarchicalMockChild {
 
 	private Integer quantity;
 
+	private List<HierarchicalMockChildDetail> details;
+
 	public HierarchicalMockChild() {
 	}
 
 	public HierarchicalMockChild(Long id, String name, String sku, Integer quantity) {
+		this(id, name, sku, quantity, null);
+	}
+
+	public HierarchicalMockChild(Long id, String name, String sku, Integer quantity, List<HierarchicalMockChildDetail> details) {
 		this.id = id;
 		this.name = name;
 		this.sku = sku;
 		this.quantity = quantity;
+		this.details = details;
 	}
 
 	public Long getId() {
@@ -55,5 +64,13 @@ public class HierarchicalMockChild {
 
 	public void setQuantity(Integer quantity) {
 		this.quantity = quantity;
+	}
+
+	public List<HierarchicalMockChildDetail> getDetails() {
+		return details;
+	}
+
+	public void setDetails(List<HierarchicalMockChildDetail> details) {
+		this.details = details;
 	}
 }

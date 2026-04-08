@@ -11,6 +11,8 @@ import com.dw.mock_api.dto.ResponseResult;
 import com.dw.mock_api.dto.ResultCode;
 import com.dw.mock_api.service.HierarchicalMockDataService;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * 分层（主记录 + 嵌套子列表）模拟数据接口。
  *
@@ -47,13 +49,14 @@ public class HierarchicalMockController {
 			@RequestParam(required = false) Long seed,
 			@RequestParam(defaultValue = "1") int minChildren,
 			@RequestParam(defaultValue = "5") int maxChildren,
-			@RequestParam(defaultValue = "100") long total) {
+			@RequestParam(defaultValue = "100") long total) throws InterruptedException {
 		if (size > 200) {
 			size = 200;
 		}
-		if (page == 2 || page == 4) {
-			return ResponseResult.buildFail(ResultCode.MOCK_SIMULATED_ERROR);
-		}
+//		if (page == 4) {
+//			TimeUnit.SECONDS.sleep(60);
+//			return ResponseResult.buildFail(ResultCode.MOCK_SIMULATED_ERROR);
+//		}
 		PageResult<HierarchicalMockItem> pageResult =
 				hierarchicalMockDataService.page(page, size, seed, minChildren, maxChildren, total);
 		return ResponseResult.buildSuccess(pageResult);

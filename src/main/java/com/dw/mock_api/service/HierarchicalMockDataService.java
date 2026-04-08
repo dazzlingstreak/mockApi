@@ -9,6 +9,7 @@ import java.util.Random;
 import org.springframework.stereotype.Service;
 
 import com.dw.mock_api.dto.HierarchicalMockChild;
+import com.dw.mock_api.dto.HierarchicalMockChildDetail;
 import com.dw.mock_api.dto.HierarchicalMockItem;
 import com.dw.mock_api.dto.PageResult;
 
@@ -21,6 +22,8 @@ import net.datafaker.Faker;
  */
 @Service
 public class HierarchicalMockDataService {
+
+	private static final String[] CHILD_DETAIL_LABELS = {"颜色", "尺码", "批次", "产地", "备注"};
 
 	/**
 	 * 按页生成顶层 {@link HierarchicalMockItem}；{@code total} 为虚拟总条数，仅顶层计数。
@@ -73,12 +76,23 @@ public class HierarchicalMockDataService {
 		int childCount = minChildren + (maxChildren > minChildren ? random.nextInt(maxChildren - minChildren + 1) : 0);
 		List<HierarchicalMockChild> children = new ArrayList<>(childCount);
 		for (int c = 0; c < childCount; c++) {
+			long childId = parentId * 1000L + c + 1;
+			int detailCount = 1 + random.nextInt(4);
+			List<HierarchicalMockChildDetail> details = new ArrayList<>(detailCount);
+			for (int d = 0; d < detailCount; d++) {
+				details.add(
+						new HierarchicalMockChildDetail(
+								childId * 100L + d + 1,
+								CHILD_DETAIL_LABELS[random.nextInt(CHILD_DETAIL_LABELS.length)],
+								faker.lorem().word()));
+			}
 			children.add(
 					new HierarchicalMockChild(
-							parentId * 1000L + c + 1,
+							childId,
 							faker.commerce().productName(),
 							faker.code().asin(),
-							faker.number().numberBetween(1, 999)));
+							faker.number().numberBetween(1, 999),
+							details));
 		}
 		return new HierarchicalMockItem(
 				parentId,
