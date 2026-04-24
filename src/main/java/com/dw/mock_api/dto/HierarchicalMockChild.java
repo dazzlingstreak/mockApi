@@ -17,20 +17,34 @@ public class HierarchicalMockChild {
 
 	private Integer quantity;
 
+	private String price;
+
+	private String unit;
+
 	private List<HierarchicalMockChildDetail> details;
 
 	public HierarchicalMockChild() {
 	}
 
 	public HierarchicalMockChild(Long id, String name, String sku, Integer quantity) {
-		this(id, name, sku, quantity, null);
+		this(id, name, sku, quantity, null, null, null);
 	}
 
-	public HierarchicalMockChild(Long id, String name, String sku, Integer quantity, List<HierarchicalMockChildDetail> details) {
+	public HierarchicalMockChild(Long id, String name, String sku, Integer quantity, String price) {
+		this(id, name, sku, quantity, price, null, null);
+	}
+
+	public HierarchicalMockChild(Long id, String name, String sku, Integer quantity, String price, List<HierarchicalMockChildDetail> details) {
+		this(id, name, sku, quantity, price, null, details);
+	}
+
+	public HierarchicalMockChild(Long id, String name, String sku, Integer quantity, String price, String unit, List<HierarchicalMockChildDetail> details) {
 		this.id = id;
 		this.name = name;
 		this.sku = sku;
 		this.quantity = quantity;
+		this.price = price;
+		this.unit = unit;
 		this.details = details;
 	}
 
@@ -64,6 +78,22 @@ public class HierarchicalMockChild {
 
 	public void setQuantity(Integer quantity) {
 		this.quantity = quantity;
+	}
+
+	public String getPrice() {
+		return price;
+	}
+
+	public void setPrice(String price) {
+		this.price = price;
+	}
+
+	public String getUnit() {
+		return unit;
+	}
+
+	public void setUnit(String unit) {
+		this.unit = unit;
 	}
 
 	public List<HierarchicalMockChildDetail> getDetails() {

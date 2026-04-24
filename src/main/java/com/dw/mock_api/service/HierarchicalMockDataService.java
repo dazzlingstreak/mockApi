@@ -1,5 +1,6 @@
 package com.dw.mock_api.service;
 
+import java.text.NumberFormat;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -24,6 +25,24 @@ import net.datafaker.Faker;
 public class HierarchicalMockDataService {
 
 	private static final String[] CHILD_DETAIL_LABELS = {"颜色", "尺码", "批次", "产地", "备注"};
+
+	private static final String[] WEIGHT_UNITS = {"kg", "g"};
+
+	private final NumberFormat priceFormat;
+
+	public HierarchicalMockDataService() {
+		this.priceFormat = NumberFormat.getNumberInstance(Locale.CHINA);
+		this.priceFormat.setMinimumFractionDigits(2);
+		this.priceFormat.setMaximumFractionDigits(2);
+	}
+
+	private String formatPrice(double price) {
+		return priceFormat.format(price);
+	}
+
+	private static String pickWeightUnit(Random random) {
+		return WEIGHT_UNITS[random.nextInt(WEIGHT_UNITS.length)];
+	}
 
 	/**
 	 * 按页生成顶层 {@link HierarchicalMockItem}；{@code total} 为虚拟总条数，仅顶层计数。
@@ -84,7 +103,8 @@ public class HierarchicalMockDataService {
 						new HierarchicalMockChildDetail(
 								childId * 100L + d + 1,
 								CHILD_DETAIL_LABELS[random.nextInt(CHILD_DETAIL_LABELS.length)],
-								faker.lorem().word()));
+								faker.lorem().word(),
+								formatPrice(faker.number().randomDouble(2, 1, 9_999))));
 			}
 			children.add(
 					new HierarchicalMockChild(
@@ -92,6 +112,8 @@ public class HierarchicalMockDataService {
 							faker.commerce().productName(),
 							faker.code().asin(),
 							faker.number().numberBetween(1, 999),
+							formatPrice(faker.number().randomDouble(2, 10, 99999)),
+							pickWeightUnit(random),
 							details));
 		}
 		return new HierarchicalMockItem(
@@ -100,6 +122,8 @@ public class HierarchicalMockDataService {
 				faker.code().isbn13(true),
 				faker.internet().emailAddress(),
 				Instant.now().minus(faker.number().numberBetween(0, 365), ChronoUnit.DAYS),
+				formatPrice(faker.number().randomDouble(2, 1000, 9999999)),
+				pickWeightUnit(random),
 				children);
 	}
 }

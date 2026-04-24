@@ -21,6 +21,10 @@ public class HierarchicalMockItem {
 
     private Instant createdAt;
 
+    private String price;
+
+    private String unit;
+
     private List<HierarchicalMockChild> children;
 
     public HierarchicalMockItem() {
@@ -32,12 +36,16 @@ public class HierarchicalMockItem {
             String code,
             String ownerEmail,
             Instant createdAt,
+            String price,
+            String unit,
             List<HierarchicalMockChild> children) {
         this.id = id;
         this.name = name;
         this.code = code;
         this.ownerEmail = ownerEmail;
         this.createdAt = createdAt;
+        this.price = price;
+        this.unit = unit;
         this.children = children;
 
         //植入异常
@@ -84,6 +92,22 @@ public class HierarchicalMockItem {
 
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getPrice() {
+        return price;
+    }
+
+    public void setPrice(String price) {
+        this.price = price;
+    }
+
+    public String getUnit() {
+        return unit;
+    }
+
+    public void setUnit(String unit) {
+        this.unit = unit;
     }
 
     public List<HierarchicalMockChild> getChildren() {
